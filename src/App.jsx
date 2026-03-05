@@ -30,11 +30,7 @@ const App = () => {
 
   return (
     <div className={theme === 'dark' ? 'min-h-screen bg-slate-950 text-slate-100' : 'min-h-screen bg-slate-100 text-slate-900'}>
-      <Navbar
-        onNavigateHome={goHome}
-        onNavigateSimulator={goToSimulator}
-        onOpenInfo={() => setShowInfo(true)}
-      />
+      <Navbar onNavigateHome={goHome} onNavigateSimulator={goToSimulator} onOpenInfo={() => setShowInfo(true)} />
       {view === 'home' ? (
         <Home onStart={goToSimulator} theme={theme} onOpenInfo={() => setShowInfo(true)} />
       ) : (
@@ -46,9 +42,9 @@ const App = () => {
       )}
       {showInfo && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/70 backdrop-blur">
-          <div className={theme === 'dark' ? 'card max-w-xl w-full mx-4' : 'card-light max-w-xl w-full mx-4'}>
+          <div className={theme === 'dark' ? 'card max-w-2xl w-full mx-4' : 'card-light max-w-2xl w-full mx-4'}>
             <div className="flex items-center justify-between border-b border-slate-800/70 px-6 py-4">
-              <h2 className="text-lg font-semibold">Pipeline Concepts Cheat Sheet</h2>
+              <h2 className="text-lg font-semibold">CAO Concepts Cheat Sheet</h2>
               <button
                 onClick={() => setShowInfo(false)}
                 className="rounded-full border border-slate-700/80 px-2 py-1 text-xs hover:bg-slate-800/70"
@@ -56,20 +52,27 @@ const App = () => {
                 Close
               </button>
             </div>
-            <div className="px-6 py-4 space-y-4 text-sm leading-relaxed">
+            <div className="space-y-4 px-6 py-4 text-sm leading-relaxed">
               <section>
-                <h3 className="font-semibold text-primary mb-1">What is pipelining?</h3>
+                <h3 className="mb-1 font-semibold text-primary">Pipelining (Module 6)</h3>
                 <p>
-                  Pipelining splits instruction execution into stages (IF, ID, EX, MEM, WB). Multiple instructions
-                  overlap in different stages so the CPU can start a new instruction every cycle instead of waiting for
-                  the previous one to fully finish.
+                  A 5-stage pipeline (IF, ID, EX, MEM, WB) overlaps instruction execution. CPI is total cycles divided
+                  by instruction count; ideal CPI approaches 1 for long programs without stalls.
                 </p>
               </section>
               <section>
-                <h3 className="font-semibold text-primary mb-1">What is CPI?</h3>
+                <h3 className="mb-1 font-semibold text-primary">Cache Memory (Module 4)</h3>
                 <p>
-                  CPI (Cycles Per Instruction) is the average number of clock cycles needed to complete one
-                  instruction. Ideal pipelining approaches CPI ≈ 1, depending on the pipeline depth and workload.
+                  Cache reduces average memory latency. Key metrics are hit rate, miss rate, and AMAT where
+                  AMAT = hit time + miss rate * miss penalty.
+                </p>
+              </section>
+              <section>
+                <h3 className="mb-1 font-semibold text-primary">Arithmetic Algorithms (Module 5)</h3>
+                <p>
+                  Booth multiplication supports signed operands efficiently by conditional add/subtract and arithmetic
+                  shifts. Restoring division computes quotient bit-by-bit while restoring remainder when subtraction goes
+                  negative.
                 </p>
               </section>
             </div>

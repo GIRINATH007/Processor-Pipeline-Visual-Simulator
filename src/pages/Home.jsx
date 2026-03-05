@@ -14,7 +14,7 @@ const Home = ({ onStart, theme, onOpenInfo }) => {
           className="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/70 px-3 py-1 text-[0.7rem] uppercase tracking-[0.2em] text-slate-400"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          Interactive CPU pipeline classroom
+          CAO interactive simulation suite
         </motion.p>
 
         <motion.h1
@@ -23,7 +23,7 @@ const Home = ({ onStart, theme, onOpenInfo }) => {
           transition={{ delay: 0.12 }}
           className="text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
         >
-          Processor Pipeline <span className="text-primary">Visual Simulator</span>
+          Computer Architecture <span className="text-primary">Simulation Lab</span>
         </motion.h1>
 
         <motion.p
@@ -32,8 +32,8 @@ const Home = ({ onStart, theme, onOpenInfo }) => {
           transition={{ delay: 0.18 }}
           className="max-w-xl text-sm text-slate-300 md:text-base"
         >
-          Step through a 5-stage CPU pipeline, watch instructions flow through IF, ID, EX, MEM, and WB, and explore
-          how pipeline depth and instruction mix influence metrics such as CPI and efficiency.
+          Run exam-relevant simulations for 5-stage pipelining, cache memory behavior, and arithmetic algorithms.
+          Compare cycle-level traces and metrics directly from one workspace.
         </motion.p>
 
         <motion.div
@@ -46,7 +46,7 @@ const Home = ({ onStart, theme, onOpenInfo }) => {
             onClick={onStart}
             className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-soft hover:bg-primary/90"
           >
-            Start Simulation
+            Open Simulation Lab
           </button>
           <button
             onClick={onOpenInfo}
@@ -62,7 +62,17 @@ const Home = ({ onStart, theme, onOpenInfo }) => {
           transition={{ delay: 0.3 }}
           className={`${CardClass} mt-4 max-w-lg border-dashed border-slate-600/70 p-4`}
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Pipeline at a glance</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Included modules</p>
+          <div className="mt-2 flex flex-wrap gap-2 text-[0.65rem]">
+            {['Pipeline', 'Cache Memory', 'Arithmetic Algorithms'].map((module) => (
+              <span
+                key={module}
+                className="rounded-full border border-slate-700/80 bg-slate-900/70 px-2 py-1 font-medium text-slate-200"
+              >
+                {module}
+              </span>
+            ))}
+          </div>
           <div className="mt-2 grid grid-cols-5 gap-1 text-[0.7rem] font-mono">
             {['IF', 'ID', 'EX', 'MEM', 'WB'].map((stage) => (
               <div
@@ -74,7 +84,7 @@ const Home = ({ onStart, theme, onOpenInfo }) => {
             ))}
           </div>
           <p className="mt-3 text-xs text-slate-400">
-            Hover stages in the simulator to see what each part of the pipeline does each clock cycle.
+            Use tabs in the workspace to switch between modules while preserving a consistent UI and metrics style.
           </p>
         </motion.div>
       </div>

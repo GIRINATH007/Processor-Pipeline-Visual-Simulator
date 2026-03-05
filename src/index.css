@@ -20,6 +20,10 @@ body {
   @apply rounded-2xl bg-white border border-slate-200 shadow-soft backdrop-blur;
 }
 
+.input-field {
+  @apply w-full rounded-xl border border-slate-700/80 bg-slate-950/60 px-3 py-2 text-xs text-slate-100 outline-none ring-primary/40 focus:ring-2;
+}
+
 .pipeline-cell {
   @apply text-xs md:text-sm font-mono px-2 py-1 rounded-lg text-center min-w-[3rem];
 }
